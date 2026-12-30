@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" manifest="/cache.appcache">
+<meta charset="utf-8">
+<title>@NAME@ @VER@ installer</title>
+<meta name="color-scheme" content="dark">
+<body style="background:#0b0b0c;color:#f2f2f3;font:24px/1.45 system-ui,sans-serif;margin:12vh 6vw">
+<h1>@NAME@ @VER@</h1>
+<p id="s">Saving files for offline use... keep this page open.</p>
+<p id="p"></p>
+<script>
+var c = window.applicationCache, done = false, s = document.getElementById('s'), p = document.getElementById('p');
+function tell(t) { @TELL@ }
+tell('INSTALLER @VER@ page opened');
+function install() {
+  if (done) return;
+  done = true;
+  s.textContent = 'Files saved. Adding the app...';
+  // The same check the app makes at start; reported only.
+  fetch('http://127.0.0.1:8084/favicon.ico', { mode: 'no-cors', cache: 'no-store' }).then(function () { tell('GUARD CHECK: sees Payload Manager'); }, function (e) { tell('GUARD CHECK: FAILED ' + e); });
+  fetch('/app/@VER@/__complete__').then(function (r) { return r.text(); }).then(function (m) {
+    if (m.trim() !== '@VER@') throw new Error('saved files are incomplete');
+    return fetch('/install');
+  }).then(function (r) {
+    if (!r.ok) throw new Error('the app could not be added');
+    fetch('http://127.0.0.1:9021/?uri=' + encodeURIComponent('file:/data/jbstable/notify.elf'), { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
+    tell('INSTALLER @VER@ done, cache status ' + c.status);
+    s.textContent = 'Done. @NAME@ is installed. You can close this page.';
+    p.textContent = 'To use it: turn the PS5 fully off, wait 1 minute, turn it on, then open @NAME@.';
+  }).catch(function (e) { s.textContent = 'Failed: ' + e.message; tell(s.textContent); });
+}
+if (!c) s.textContent = 'Failed: this browser has no offline cache.';
+else {
+  c.addEventListener('progress', function (e) { if (e.lengthComputable) p.textContent = e.loaded + ' / ' + e.total; });
+  c.addEventListener('cached', install);
+  c.addEventListener('noupdate', install);
+  c.addEventListener('updateready', function () { try { c.swapCache(); } catch (e) {} install(); });
+  c.addEventListener('error', function () { if (!done) { s.textContent = 'Failed: the files could not be saved.'; tell(s.textContent); } });
+  setTimeout(function () { if (!done && c.status === c.IDLE) install(); }, 15000);
+}
+</script>
+</body>
+</html>

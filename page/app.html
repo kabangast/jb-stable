@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-state="run">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>@NAME@ @VER@</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header><b>@NAME@</b><span>@VER@</span><span id="fw-detect"></span></header>
+      <section>
+        <h1 id="title">Jailbreaking</h1>
+        <div class="track"><div class="fill"></div></div>
+        <h2 id="label">Please wait</h2>
+        <h3 id="sub">This takes about 1 minute</h3>
+      </section>
+      <p id="text">Don't press anything, even if the PS5 says the page isn't responding.</p>
+    </main>
+    <script>
+      (function () {
+        const script = document.createElement('script');
+        script.src = 'src/main.js';
+        script.async = false;
+        document.body.appendChild(script);
+      })();
+    </script>
+  </body>
+</html>

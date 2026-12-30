@@ -1,0 +1,23 @@
+/* Dark only. The PS5 browser cannot redraw during the kernel stage (CSS animation and video were tested on the TV),
+   so the bar runs to 90% before the exploit starts, waits there, and fills when the run has really finished. */
+:root { color-scheme: dark; --bg: #0b0b0c; --text: #f2f2f3; --soft: #9a9aa1; --faint: #1f1f22; --mark: #4ade80; }
+:root[data-state="fail"] { --mark: #ff6b6b; }
+:root[data-state="retry"] { --mark: #fbbf24; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
+body { font: 3.2vh/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 7vh 7vw; }
+header { display: flex; align-items: baseline; gap: 1.6vh; font-size: 4vh; color: var(--soft); }
+header b { color: var(--text); font-weight: 600; }
+#fw-detect { margin-left: auto; }
+h1 { font-size: 13vh; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+h2 { font-size: 5.4vh; line-height: 1.2; font-weight: 400; }
+h3 { margin-top: 0.8vh; font-size: 4vh; line-height: 1.3; font-weight: 400; color: var(--soft); }
+.track { height: 3.4vh; margin: 4.5vh 0 3.5vh; border-radius: 1.7vh; background: var(--faint); overflow: hidden; }
+.fill { width: 100%; height: 100%; border-radius: 1.7vh; background: var(--mark); transform: translateX(-100%); }
+:root[data-bar] .fill { transform: translateX(-10%); transition: transform 2s ease-out; }
+#text { color: var(--soft); }
+:root:not([data-state="run"]) h1 { color: var(--mark); }
+:root:not([data-state="run"]) h3 { display: none; }
+:root[data-state="ok"] .fill { transform: none; transition: transform 0.4s ease-out; }
+:root[data-state="fail"] .fill, :root[data-state="retry"] .fill { transform: translateX(-100%); transition: none; }

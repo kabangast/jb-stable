@@ -1,0 +1,6 @@
+dist/
+gen/
+*.o
+/notify.elf
+/installer.elf
+__pycache__/

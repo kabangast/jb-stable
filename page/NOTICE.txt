@@ -1,0 +1,5 @@
+This app is a modified version of ElNino (https://github.com/BreadJS/elnino)
+by BreadJS, Ascend and GK1899, with thanks from the authors to SSN (Jaden Miller),
+TFujiwara, discodrew and the UnknownLabs community. Offline autoload idea: eymenhuda.
+Changed in December 2026: new screen, on-screen run log, retry, offline install.
+Licensed under the GNU General Public License v3; see LICENSE.txt.

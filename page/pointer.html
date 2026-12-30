@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>@NAME@ @VER@</title>
+<meta name="color-scheme" content="dark">
+<body style="background:#0b0b0c;color:#f2f2f3;font:24px/1.45 system-ui,sans-serif;margin:12vh 6vw">
+<p id="status">Loading...</p>
+<script>
+fetch('/app/@VER@/__complete__').then(function (r) { return r.text(); }).then(function (m) {
+  if (m.trim() !== '@VER@') throw new Error('incomplete');
+  location.replace('/app/@VER@/index.html');
+}).catch(function () {
+  document.getElementById('status').textContent = 'Cache incomplete. Run the @NAME@ installer again.';
+});
+</script>
+</body>
+</html>
